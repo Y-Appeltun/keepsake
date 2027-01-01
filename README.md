@@ -52,6 +52,8 @@ Only do this if you trust where the app came from. All of the code is on this pa
 
 ## How it works
 
+![What happens to your photos. Apple Vision looks at each photo, fixed rules settle the clear cases, a small model scores the others by your taste, and look-alikes and events are grouped. You check the suggestions, and then the photos go into albums, stay in your library or are suggested for deletion. Your changes teach the model for next month.](docs/how-it-works.png)
+
 Apple Vision, which is part of macOS, turns each photo into 768 numbers that describe it. A small model on your Mac compares those numbers with the photos you said yes and no to, and trains in seconds. That's why the download is so small: the large model is already on your Mac.
 
 After each month you check, Keepsake learns from the photos you added and took out. Before it uses what it learned, it tests itself on some of your other choices. If its suggestions got worse, it goes back to what it knew before.
