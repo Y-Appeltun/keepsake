@@ -8,9 +8,9 @@
 
 The download is 2.9 MB. You need a Mac with an Apple chip and macOS 14 or later.
 
-[![The Keepsake demo video, without sound](docs/demo.webp)](docs/keepsake-demo.mp4)
+[![The Keepsake demo video, without sound](docs/demo.webp)](https://y-appeltun.github.io/keepsake/)
 
-[Watch the 30-second video with sound](docs/keepsake-demo.mp4)
+[Watch the 30-second video with sound](https://y-appeltun.github.io/keepsake/)
 
 ## Install it
 
