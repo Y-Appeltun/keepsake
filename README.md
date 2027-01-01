@@ -52,9 +52,9 @@ Only do this if you trust where the app came from. All of the code is on this pa
 
 Apple Vision, which is part of macOS, turns each photo into 768 numbers that describe it. A small model on your Mac compares those numbers with the photos you said yes and no to, and trains in seconds. That's why the download is so small: the large model is already on your Mac.
 
-After each month you check, Keepsake trains again on your answers. It only uses the new version if it does at least as well on answers it hasn't seen.
+After each month you check, Keepsake learns from the photos you added and took out. Before it uses what it learned, it tests itself on some of your other answers. If its suggestions got worse, it goes back to what it knew before.
 
-**How accurate is it?** So far it has only been measured on one family's library. After 100 yes or no answers, 72% of its choices matched the person's own. Leaving every photo out would have matched 65%. Your results may be different.
+**How accurate is it?** I tested Keepsake on my own family's photos. I had already decided which ones belonged in albums, so I could compare its choices with mine. After learning from 100 of my yes or no answers, Keepsake made the same choice as me for 72% of the photos. Most photos don't belong in an album, so an app that left every photo out would have agreed with me 65% of the time. I've only tested it on one family's photos, so your results may be different.
 
 ## What to know before you use it
 
