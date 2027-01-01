@@ -1,0 +1,5 @@
+#!/bin/sh
+# Makes a tiny made-up library file and checks that names, smiles and edits are read from it. Photos isn't opened.
+cd "$(dirname "$0")/.."; export DEVELOPER_DIR=/Library/Developer/CommandLineTools; D=$(mktemp -d); F="$D/made up.sqlite"
+for v in "ZPERSONFORFACE ZASSETFORFACE" "ZPERSON ZASSET"; do set -- $v; rm -f "$F"; sqlite3 "$F" "CREATE TABLE ZASSET(Z_PK INTEGER,ZUUID TEXT,ZADJUSTMENTSSTATE INTEGER);CREATE TABLE ZPERSON(Z_PK INTEGER,ZFULLNAME TEXT);CREATE TABLE ZDETECTEDFACE(Z_PK INTEGER,$1 INTEGER,$2 INTEGER,ZHASSMILE INTEGER,ZSIZE REAL);INSERT INTO ZASSET VALUES(1,'A1',0),(2,'A2',1),(3,'A3',0);INSERT INTO ZPERSON VALUES(1,'Sam'),(2,'Lee'),(3,'');INSERT INTO ZDETECTEDFACE VALUES(1,1,1,1,.2),(2,1,2,1,.1),(3,2,2,0,.3),(4,3,3,0,.1);"
+[ -x build/names ] && [ build/names -nt Sources/Core/Library.swift ] && [ build/names -nt Tests/Names.swift ] || swiftc -swift-version 5 -target arm64-apple-macos14.0 -parse-as-library Sources/Core/*.swift Tests/Names.swift -o build/names 2>&1 | grep error; ./build/names "$F"; done; rm -r "$D"
