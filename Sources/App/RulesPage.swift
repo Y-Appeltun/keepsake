@@ -23,14 +23,14 @@ struct RulesPage: View {
                 HStack(alignment: .firstTextBaseline, spacing: 10) { Image(systemName: "slider.horizontal.3").frame(width: 20); Text("\(Text("How it learns what you like").fontWeight(.semibold)). \(learning) Your rules always come before the score, and you have the last word.").fixedSize(horizontal: false, vertical: true) }
                 Button(deep ? "Hide the details" : "Show what it has learned") { deep.toggle() }.buttonStyle(Quiet())
                 if deep { let l = e.brain.leanings.prefix(10), top = l.map { abs($0.push) }.max() ?? 1
-                    Text("This comes from \(e.brain.active.count) of your answers. A bar to the right means a photo is more likely to go in an album, and a bar to the left means it’s less likely.").font(face(14)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true)
+                    Text("This comes from \(e.brain.active.count) of your choices. A bar to the right means a photo is more likely to go in an album, and a bar to the left means it’s less likely.").font(face(14)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true)
                     ForEach(Array(l), id: \.name) { q in HStack(spacing: 14) { Text(q.name).frame(width: 230, alignment: .leading); Push(v: Double(q.push / max(top, 0.001))) } }
                     Text("It also uses 768 numbers that describe how each picture looks. They have no names, but together they let it find photos like the ones you keep.").font(face(14)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true)
                 }
             }
             if !e.brain.versions.isEmpty { part("Steps it learned in", nil) {
                 ForEach(e.brain.versions.reversed()) { v in HStack(alignment: .firstTextBaseline) { Image(systemName: v.kept ? "checkmark" : "xmark").foregroundStyle(v.kept ? Color.keep : Color.soft); VStack(alignment: .leading) { Text(v.what); Text(note(v)).font(face(14)).foregroundStyle(Color.soft) }; Spacer(); Text(v.date.formatted(date: .abbreviated, time: .omitted)).font(face(14)).foregroundStyle(Color.soft) } }
-                if e.brain.canUndo { Button("Undo the last step") { sure = true }.buttonStyle(Quiet()).disabled(e.checking).confirmationDialog("Undo “\(e.brain.versions.last?.what ?? "")”?", isPresented: $sure) { Button("Undo it") { e.undoLearning() } } message: { Text("Keepsake stops using it. Your answers are kept, and you can switch a month back on here.") } }
+                if e.brain.canUndo { Button("Undo the last step") { sure = true }.buttonStyle(Quiet()).disabled(e.checking).confirmationDialog("Undo “\(e.brain.versions.last?.what ?? "")”?", isPresented: $sure) { Button("Undo it") { e.undoLearning() } } message: { Text("Keepsake stops using it. Your choices are kept, and you can switch a month back on here.") } }
             } }
         }
     }

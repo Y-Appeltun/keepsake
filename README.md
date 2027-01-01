@@ -8,7 +8,9 @@
 
 The download is 2.9 MB. You need a Mac with an Apple chip and macOS 14 or later.
 
-![The first page of Keepsake](docs/title-page.png)
+[![The Keepsake demo video, without sound](docs/demo.webp)](docs/keepsake-demo.mp4)
+
+[Watch the 30-second video with sound](docs/keepsake-demo.mp4)
 
 ## Install it
 

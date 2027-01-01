@@ -135,7 +135,7 @@ import Photos
         screen = .loading("Learning what you like")
         Task {
             await job?.value; let said = Dictionary(judged.map { ($0.id, $0.yes) }, uniquingKeysWith: { $1 })
-            guard Set(said.values).count == 2 else { trouble = "Every photo got the same answer, so there is nothing to learn from yet. Use Back to change a few."; screen = .judge; if judged.count >= Engine.first { judged.removeLast() }; return }
+            guard Set(said.values).count == 2 else { trouble = "You made the same choice for every photo, so there is nothing to learn from yet. Use Back to change a few."; screen = .judge; if judged.count >= Engine.first { judged.removeLast() }; return }
             let X = photos.filter { seen[$0.id] != nil }, V = X.map { seen[$0.id]! }, d = days; var b = brain
             b = await Task.detached { [b] in
                 var b = b; let x = Sorter.inputs(X, V, d); b.scale = Scale(x); b.library = Array(x.shuffled().prefix(400)); b.answers = []

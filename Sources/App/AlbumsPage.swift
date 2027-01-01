@@ -39,13 +39,13 @@ struct AlbumsPage: View {
         Button { e.wish = nil } label: { Label("My albums", systemImage: "chevron.left") }.buttonStyle(Quiet())
         switch p.stage {
         case .ask:
-            Head(title: "Which belong in \(p.wish.name)?", sub: "A check mark means the photo belongs in this album. Click a photo to change its answer, so Keepsake learns what you mean.") { Button("That’s right, find more") { e.teachWish() }.buttonStyle(Fill()) }
+            Head(title: "Which belong in \(p.wish.name)?", sub: "A check mark means the photo belongs in this album. Click a photo to change your choice, so Keepsake learns what you mean.") { Button("That’s right, find more") { e.teachWish() }.buttonStyle(Fill()) }
             grid(p.ask, p.on)
             Button("That’s right, find more") { e.teachWish() }.buttonStyle(Fill())
         case .picks:
             Head(title: p.wish.name, sub: "\(p.on.count) photo\(p.on.count == 1 ? "" : "s") to add, with the best matches first. Keepsake has looked at \(p.looked) photos" + (e.unseen > 0 ? " and has \(e.unseen) to go." : ", which is all of them.")) { Button("Fill the album") { e.fillWish() }.buttonStyle(Fill()).disabled(p.on.isEmpty) }
-            Flow(spacing: 10) { Button("Ask me 24 more") { e.askMore() }.buttonStyle(Quiet()).help("The more photos you answer, the better the matches get."); if e.unseen > 0 { Button("Look through the rest of my library") { e.lookFurther() }.buttonStyle(Quiet()).help("You can stop at any time.") }; Button("Stop adding to this album") { e.forgetWish(p.wish) }.buttonStyle(Words_()).frame(height: 44).opacity(e.wishes.contains { $0.id == p.wish.id } ? 1 : 0).disabled(!e.wishes.contains { $0.id == p.wish.id }).help("The album stays in Photos.") }
-            if p.picks.isEmpty { Text("Keepsake didn’t find any new photos for this album. It can look through more of your library, or you can answer a few more photos.").foregroundStyle(Color.soft) }
+            Flow(spacing: 10) { Button("Ask me 24 more") { e.askMore() }.buttonStyle(Quiet()).help("The more choices you make, the better the matches get."); if e.unseen > 0 { Button("Look through the rest of my library") { e.lookFurther() }.buttonStyle(Quiet()).help("You can stop at any time.") }; Button("Stop adding to this album") { e.forgetWish(p.wish) }.buttonStyle(Words_()).frame(height: 44).opacity(e.wishes.contains { $0.id == p.wish.id } ? 1 : 0).disabled(!e.wishes.contains { $0.id == p.wish.id }).help("The album stays in Photos.") }
+            if p.picks.isEmpty { Text("Keepsake didn’t find any new photos for this album. It can look through more of your library, or you can say yes or no to a few more photos.").foregroundStyle(Color.soft) }
             grid(p.picks, p.on)
         case .done:
             let n = Set((p.added ?? []).flatMap(\.ids)).count

@@ -6,7 +6,7 @@ struct Side: View {
     @EnvironmentObject var e: Engine
     private func row(_ t: String, _ i: String, _ s: Engine.Screen, _ n: Int = 0) -> some View {
         let on = e.screen == s || s == .months && ([.review, .done].contains(e.screen) || e.screen == .shelf && e.look?.from == .months) || s == .albums && e.screen == .shelf && e.look?.from == .albums
-        return Button { e.open(s) } label: { HStack(spacing: 11) { Image(systemName: i).font(.system(size: 15, weight: .medium)).frame(width: 20); Text(t); Spacer(); if n > 0 { Text("\(n)").font(face(13, .bold)).monospacedDigit() } }.font(face(15, .semibold)).foregroundStyle(on ? Color.goInk : Color.ink).padding(.horizontal, 12).frame(height: 42).background(on ? Color.go : .clear, in: RoundedRectangle(cornerRadius: 10)).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : []).accessibilityLabel(n > 0 ? "\(t), \(n) to answer" : t)
+        return Button { e.open(s) } label: { HStack(spacing: 11) { Image(systemName: i).font(.system(size: 15, weight: .medium)).frame(width: 20); Text(t); Spacer(); if n > 0 { Text("\(n)").font(face(13, .bold)).monospacedDigit() } }.font(face(15, .semibold)).foregroundStyle(on ? Color.goInk : Color.ink).padding(.horizontal, 12).frame(height: 42).background(on ? Color.go : .clear, in: RoundedRectangle(cornerRadius: 10)).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : []).accessibilityLabel(n > 0 ? "\(t), \(n) to decide" : t)
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {

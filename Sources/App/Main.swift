@@ -93,7 +93,7 @@ struct Judge: View {
     var body: some View {
         let n = e.judged.count, id = n < e.queue.count ? e.queue[n] : nil
         VStack(spacing: 16) {
-            Head(title: "Would you put this in an album?", sub: n < Engine.least ? "\(Engine.least - n) more photos to go before you can start. Go with your first thought." : "You can start now, or answer up to \(Engine.first) photos to make Keepsake more accurate.") { if e.ready { Button("Start sorting") { e.learnFirst() }.buttonStyle(Fill()) } }
+            Head(title: "Would you put this in an album?", sub: n < Engine.least ? "\(Engine.least - n) more photos to go before you can start. Go with your first thought." : "You can start now, or keep going up to \(Engine.first) photos to make Keepsake more accurate.") { if e.ready { Button("Start sorting") { e.learnFirst() }.buttonStyle(Fill()) } }
             if let id, let p = e.photo(id) {
                 Pic(id: id, side: 1400, fit: true).id(id)
                     .overlay(alignment: x > 0 ? .topLeading : .topTrailing) { stamp }
@@ -176,7 +176,7 @@ struct Settings: View {
                     if e.names.isEmpty { Text("This uses the names you gave faces in Photos. No names were found, or macOS didn’t let the app read them.").foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true) } else { Text("Whenever you check a month, its best photos of these people are also added to their albums. To find photos of someone from every year, open People.").foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true) }
                     ForEach(e.names, id: \.0) { n, c in Toggle(isOn: Binding(get: { e.albumPeople.contains(n) }, set: { if $0 { e.albumPeople.insert(n) } else { e.albumPeople.remove(n) }; e.saveMore() })) { Text("\(n), \(c) photos").lineLimit(1).frame(maxWidth: .infinity, alignment: .leading) }.toggleStyle(Switch()) }
                 }
-                part("Start over") { Text("This erases your answers, your rules and the months you haven’t finished. Your photos and albums in the Photos app stay as they are.").foregroundStyle(Color.soft); Button("Start over") { sure = true }.buttonStyle(Quiet()).confirmationDialog("Forget everything the app learned?", isPresented: $sure) { Button("Start over", role: .destructive) { close(); e.startOver() } } }
+                part("Start over") { Text("This erases your choices, your rules and the months you haven’t finished. Your photos and albums in the Photos app stay as they are.").foregroundStyle(Color.soft); Button("Start over") { sure = true }.buttonStyle(Quiet()).confirmationDialog("Forget everything the app learned?", isPresented: $sure) { Button("Start over", role: .destructive) { close(); e.startOver() } } }
             }.padding(.horizontal, 24).padding(.bottom, 24) }
         }.frame(width: 680, height: 600).background(Color.page).foregroundStyle(Color.ink).font(face(15))
     }
